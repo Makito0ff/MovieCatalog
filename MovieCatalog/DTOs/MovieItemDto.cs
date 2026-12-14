@@ -6,7 +6,13 @@ using System.Threading.Tasks;
 
 namespace MovieCatalog.DTOs
 {
-    internal class MovieItemDto
+    public class MovieItemDto
     {
+        public int MovieId { get; set; }
+        public string Title { get; set; }
+        public int Year { get; set; }
+        public double Rating { get; set; }
+        public string GenreName { get; set; }
+        public string DirectorName { get; set; }
     }
 }

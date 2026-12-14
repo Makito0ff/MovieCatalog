@@ -6,17 +6,18 @@ using System.Threading.Tasks;
 using System.Collections.ObjectModel;
 using System.Data.Entity;
 using MovieCatalog.Data;
+using MovieCatalog.DTOs;
 
 namespace MovieCatalog.ViewModels
 {
     public class MovieListViewModel : ViewModelBase
     {
-        public ObservableCollection<MovieItemViewModel> Movies { get; set; }
+        public ObservableCollection<MovieItemDto> Movies { get; set; }
         public RelayCommand LoadCommand { get; set; }
 
         public MovieListViewModel()
         {
-            Movies = new ObservableCollection<MovieItemViewModel>();
+            Movies = new ObservableCollection<MovieItemDto>();
             LoadCommand = new RelayCommand(obj => Load());
             Load();
         }
@@ -30,7 +31,7 @@ namespace MovieCatalog.ViewModels
                     .Include(m => m.Genre)
                     .Include(m => m.Director)
                     .OrderBy(m => m.Title)
-                    .Select(m => new MovieItemViewModel
+                    .Select(m => new MovieItemDto
                     {
                         MovieId = m.MovieId,
                         Title = m.Title,
