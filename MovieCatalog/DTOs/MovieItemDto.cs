@@ -14,5 +14,6 @@ namespace MovieCatalog.DTOs
         public double Rating { get; set; }
         public string GenreName { get; set; }
         public string DirectorName { get; set; }
+        public string Description { get; set; }
     }
 }

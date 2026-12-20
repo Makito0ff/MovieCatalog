@@ -38,7 +38,8 @@ namespace MovieCatalog.ViewModels
                         Year = m.Year,
                         Rating = m.Rating,
                         GenreName = m.Genre.Name,
-                        DirectorName = m.Director.FullName
+                        DirectorName = m.Director.FullName,
+                        Description = m.Description
                     })
                     .ToList();
 

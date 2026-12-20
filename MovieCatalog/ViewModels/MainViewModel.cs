@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
 using System.Windows.Controls;
 using MovieCatalog.Views;
 
@@ -22,15 +18,18 @@ namespace MovieCatalog.ViewModels
         public MainViewModel()
         {
             OpenListCommand = new RelayCommand(obj => OpenMovieList());
-            OpenMovieList();
+
+            if (!DesignerProperties.GetIsInDesignMode(new System.Windows.DependencyObject()))
+            {
+                OpenMovieList();
+            }
         }
 
         private void OpenMovieList()
-        { 
+        {
             var view = new MovieListView();
             view.DataContext = new MovieListViewModel();
             CurrentView = view;
         }
     }
 }
- 

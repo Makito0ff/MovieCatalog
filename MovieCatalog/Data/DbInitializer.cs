@@ -8,11 +8,16 @@ using MovieCatalog.Models;
 using MovieCatalog.Migrations;
 using System.Data.Entity.Migrations.Infrastructure;
 using System.Windows.Controls;
+using System.Data.Entity.Migrations;
 
 namespace MovieCatalog.Data
 {
-    public class DbInitializer : MigrateDatabaseToLatestVersion<AppDbContext, Configuration>
+    public class DbInitializer : CreateDatabaseIfNotExists<AppDbContext>
     {
+        protected override void Seed(AppDbContext context)
+        {
+
+        }
     }
 
     public static class SeedData

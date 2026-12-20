@@ -18,6 +18,7 @@
                 <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="80"/>
                 <DataGridTextColumn Header="Жанр" Binding="{Binding GenreName}" Width="120"/>
                 <DataGridTextColumn Header="Режиссёр" Binding="{Binding DirectorName}" Width="150"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
