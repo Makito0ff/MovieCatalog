@@ -11,17 +11,27 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using MovieCatalog.DTOs;
+using MovieCatalog.ViewModels;
 
 namespace MovieCatalog.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для GenreListView.xaml
-    /// </summary>
-    public partial class GenreListView : Window
+    public partial class GenreListView : UserControl
     {
         public GenreListView()
         {
             InitializeComponent();
+        }
+
+        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is GenreListViewModel vm && sender is DataGrid grid)
+            {
+                if (grid.SelectedItem is GenreItemDto dto)
+                {
+                    vm.SelectGenreCommand.Execute(dto);
+                }
+            }
         }
     }
 }

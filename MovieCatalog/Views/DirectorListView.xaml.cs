@@ -11,17 +11,27 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using MovieCatalog.DTOs;
+using MovieCatalog.ViewModels;
 
 namespace MovieCatalog.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для DirectorListView.xaml
-    /// </summary>
-    public partial class DirectorListView : Window
+    public partial class DirectorListView : UserControl
     {
         public DirectorListView()
         {
             InitializeComponent();
+        }
+
+        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is DirectorListViewModel vm && sender is DataGrid grid)
+            {
+                if (grid.SelectedItem is DirectorItemDto dto)
+                {
+                    vm.SelectDirectorCommand.Execute(dto);
+                }
+            }
         }
     }
 }

@@ -12,17 +12,27 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using MovieCatalog.DTOs;
+using MovieCatalog.ViewModels;
 
 namespace MovieCatalog.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для MovieListView.xaml
-    /// </summary>
     public partial class MovieListView : UserControl
     {
         public MovieListView()
         {
             InitializeComponent();
+        }
+
+        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is MovieListViewModel vm && sender is DataGrid grid)
+            {
+                if (grid.SelectedItem is MovieItemDto dto)
+                {
+                    vm.SelectMovieCommand.Execute(dto);
+                }
+            }
         }
     }
 }

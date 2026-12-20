@@ -68,10 +68,18 @@
     <Compile Include="DTOs\DirectorItemDto.cs" />
     <Compile Include="DTOs\GenreItemDto.cs" />
     <Compile Include="DTOs\MovieItemDto.cs" />
+    <Compile Include="ViewModels\DirectorListViewModel.cs" />
+    <Compile Include="ViewModels\GenreListViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\MovieListViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />
+    <Compile Include="Views\DirectorListView.xaml.cs">
+      <DependentUpon>DirectorListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GenreListView.xaml.cs">
+      <DependentUpon>GenreListView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\MovieListView.xaml.cs">
       <DependentUpon>MovieListView.xaml</DependentUpon>
     </Compile>
@@ -89,6 +97,14 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\DirectorListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\GenreListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MovieListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

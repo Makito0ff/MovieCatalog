@@ -13,22 +13,37 @@ namespace MovieCatalog.ViewModels
             set { _currentView = value; OnPropertyChanged(); }
         }
 
-        public RelayCommand OpenListCommand { get; set; }
+        public RelayCommand OpenMoviesCommand { get; set; }
+        public RelayCommand OpenDirectorsCommand { get; set; }
+        public RelayCommand OpenGenresCommand { get; set; }
 
         public MainViewModel()
         {
-            OpenListCommand = new RelayCommand(obj => OpenMovieList());
+            OpenMoviesCommand = new RelayCommand(obj => OpenMovies());
+            OpenDirectorsCommand = new RelayCommand(obj => OpenDirectors());
+            OpenGenresCommand = new RelayCommand(obj => OpenGenres());
 
-            if (!DesignerProperties.GetIsInDesignMode(new System.Windows.DependencyObject()))
-            {
-                OpenMovieList();
-            }
+            OpenMovies();
         }
 
-        private void OpenMovieList()
+        private void OpenMovies()
         {
             var view = new MovieListView();
             view.DataContext = new MovieListViewModel();
+            CurrentView = view;
+        }
+
+        private void OpenDirectors()
+        {
+            var view = new DirectorListView();
+            view.DataContext = new DirectorListViewModel();
+            CurrentView = view;
+        }
+
+        private void OpenGenres()
+        {
+            var view = new GenreListView();
+            view.DataContext = new GenreListViewModel();
             CurrentView = view;
         }
     }
